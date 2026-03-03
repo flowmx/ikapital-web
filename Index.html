@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ikapital Real Estate | Inversión Patrimonial</title>
+    
+    <!-- REEMPLAZAR href AQUÍ con la ruta de tu favicon (ej. ./img/favicon.png o ./img/favicon.svg) -->
+    <!-- Este favicon en base64 es un placeholder de la letra K -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23d4af37'>K</text></svg>">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+        
+        :root {
+            --gold: #d4af37;
+            --gold-hover: #b5952f;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f4f4f5; /* Zinc 50 */
+            color: #27272a; /* Zinc 800 */
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-gold { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+        .bg-gold:hover { background-color: var(--gold-hover); }
+        .border-gold { border-color: var(--gold); }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dropdowns */
+        .dropdown-menu { display: none; }
+        .group:hover .dropdown-menu { display: block; }
+        
+        /* Ocultar scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Slider snap */
+        .snap-x { scroll-snap-type: x mandatory; }
+        .snap-center { scroll-snap-align: center; }
+
+        /* Estilos de Impresión para Ficha Técnica PDF */
+        @media print {
+            header, footer, #mobile-menu, .print-hide { display: none !important; }
+            body { background-color: white !important; }
+            .container { max-width: 100% !important; padding: 0 !important; }
+            .print-grid { display: block !important; }
+            .print-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Bar (Social & Lang) -->
+    <div class="bg-black text-zinc-400 text-xs py-2 border-b border-zinc-800 print-hide">
+        <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+            <div class="flex space-x-4">
+                <a href="#" class="hover:text-gold transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-gold transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-gold transition"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button class="hover:text-white flex items-center gap-1 font-bold text-white"><img src="https://flagcdn.com/w20/mx.png" alt="MX" class="w-4 h-3"> ES</button>
+                <span class="text-zinc-700">|</span>
+                <button class="hover:text-white flex items-center gap-1"><img src="https://flagcdn.com/w20/us.png" alt="US" class="w-4 h-3"> EN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="bg-black text-white sticky top-0 z-50 border-b border-zinc-800 print-hide shadow-lg">
+        <div class="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
+            <!-- Brand -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="app.navigate('home')">
+                
+                <!-- REEMPLAZAR IMAGEN AQUÍ: Descomenta la siguiente línea y pon la ruta de tu logo (PNG o SVG) -->
+                <!-- <img src="./img/logo-ikapital.svg" alt="Ikapital Logo" class="h-10 md:h-12"> -->
+
+                <!-- Logo temporal en texto (ELIMINAR TODO ESTE BLOQUE cuando pongas tu imagen arriba) -->
+                <div class="w-8 h-8 md:w-10 md:h-10 border-2 border-yellow-500 flex items-center justify-center bg-black">
+                    <span class="font-serif italic font-bold text-xl md:text-2xl text-yellow-500">K</span>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg md:text-xl tracking-wider uppercase leading-none text-white">Ikapital</h1>
+                    <p class="text-[8px] md:text-[10px] text-yellow-500 tracking-[0.2em] uppercase font-sans mt-1">Real Estate</p>
+                </div>
+                <!-- FIN Logo temporal -->
+
+            </div>
+            
+            <!-- Navigation Desktop -->
+            <nav class="hidden lg:flex space-x-6 text-xs xl:text-sm font-semibold tracking-wide items-center">
+                <button onclick="app.navigate('home')" class="hover:text-yellow-500 transition-colors">Inicio</button>
+                <button onclick="app.navigate('about')" class="hover:text-yellow-500 transition-colors">Quiénes Somos</button>
+                <button onclick="app.navigate('projects')" class="hover:text-yellow-500 transition-colors">Proyectos</button>
+                
+                <!-- Dropdown Operaciones -->
+                <div class="relative group py-2">
+                    <button onclick="app.navigate('catalog')" class="hover:text-yellow-500 transition-colors flex items-center">
+                        Propiedades <i class="fas fa-chevron-down ml-1 text-[10px] opacity-70"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-2 w-48 bg-white text-zinc-900 shadow-xl rounded-sm border-t-2 border-yellow-500 overflow-hidden">
+                        <a href="#" onclick="app.navigate('catalog')" class="block px-4 py-3 hover:bg-zinc-50 hover:text-yellow-600 border-b border-zinc-200 text-xs uppercase font-bold">Venta</a>
+                        <a href="#" onclick="app.navigate('catalog')" class="block px-4 py-3 hover:bg-zinc-50 hover:text-yellow-600 border-b border-zinc-200 text-xs uppercase font-bold">Renta</a>
+                        <a href="#" onclick="app.navigate('catalog')" class="block px-4 py-3 hover:bg-zinc-50 hover:text-yellow-600 border-b border-zinc-200 text-xs uppercase font-bold">Preventa</a>
+                        <a href="#" onclick="app.navigate('catalog')" class="block px-4 py-3 hover:bg-zinc-50 hover:text-yellow-600 text-xs uppercase font-bold">Vacacional</a>
+                    </div>
+                </div>
+
+                <button onclick="app.navigate('build')" class="hover:text-yellow-500 transition-colors">Construir</button>
+                <button onclick="app.scrollToContact()" class="hover:text-yellow-500 transition-colors">Contacto</button>
+                
+                <button onclick="app.navigate('portal')" class="text-zinc-500 hover:text-yellow-500 transition-colors text-xl ml-4 border-l border-zinc-800 pl-4" title="Portal Asesores">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+            </nav>
+
+            <!-- Mobile Menu Btn -->
+            <button class="lg:hidden text-yellow-500 text-2xl" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-zinc-900 border-t border-zinc-800">
+            <div class="flex flex-col px-6 py-4 space-y-4 text-sm font-semibold">
+                <button onclick="app.navigate('home'); this.parentElement.parentElement.classList.add('hidden')" class="text-left hover:text-yellow-500 text-white">Inicio</button>
+                <button onclick="app.navigate('about'); this.parentElement.parentElement.classList.add('hidden')" class="text-left hover:text-yellow-500 text-white">Quiénes Somos</button>
+                <button onclick="app.navigate('projects'); this.parentElement.parentElement.classList.add('hidden')" class="text-left hover:text-yellow-500 text-white">Proyectos</button>
+                <button onclick="app.navigate('catalog'); this.parentElement.parentElement.classList.add('hidden')" class="text-left hover:text-yellow-500 text-white">Catálogo Propiedades</button>
+                <button onclick="app.navigate('build'); this.parentElement.parentElement.classList.add('hidden')" class="text-left hover:text-yellow-500 text-white">Construir</button>
+                <button onclick="app.scrollToContact(); this.parentElement.parentElement.classList.add('hidden')" class="text-left hover:text-yellow-500 text-white">Contacto</button>
+                <div class="border-t border-zinc-800 pt-4 mt-2">
+                    <button onclick="app.navigate('portal'); this.parentElement.parentElement.classList.add('hidden')" class="text-left text-zinc-400 hover:text-yellow-500"><i class="fas fa-user-circle mr-2"></i>Portal Asesores</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area (SPA Mount Point) -->
+    <main id="app-root" class="flex-grow flex flex-col bg-white"></main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-zinc-400 py-12 border-t border-zinc-900 mt-auto print-hide">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4 cursor-pointer" onclick="app.navigate('home')">
+                    <!-- REEMPLAZAR IMAGEN AQUÍ: Logo para el footer (PNG o SVG) -->
+                    <!-- <img src="./img/logo-ikapital-footer.svg" alt="Ikapital Logo" class="h-8 md:h-10"> -->
+                    
+                    <!-- Logo temporal en texto (ELIMINAR TODO ESTE BLOQUE cuando pongas tu imagen) -->
+                    <span class="font-serif italic font-bold text-2xl text-yellow-500">K</span>
+                    <span class="font-serif text-xl text-white">Ikapital</span>
+                    <!-- FIN Logo temporal -->
+                </div>
+                <p class="text-sm leading-relaxed mb-4">Expertos en inversión patrimonial, bienes raíces comerciales, industriales y residenciales de lujo.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-8 h-8 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition text-white"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition text-white"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition text-white"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Enlaces Rápidos</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><button onclick="app.navigate('about')" class="hover:text-yellow-500">Quiénes Somos</button></li>
+                    <li><button onclick="app.navigate('projects')" class="hover:text-yellow-500">Portafolio de Proyectos</button></li>
+                    <li><button onclick="app.navigate('catalog')" class="hover:text-yellow-500">Propiedades en Venta</button></li>
+                    <li><button onclick="app.navigate('build')" class="hover:text-yellow-500">Construir con Ikapital</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Contacto</h4>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt mt-1 text-yellow-500"></i> Torre Financiera Ikapital, CDMX</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-phone-alt text-yellow-500"></i> +52 55 1234 5678</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-envelope text-yellow-500"></i> contacto@ikapital.mx</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 border-t border-zinc-900 mt-8 pt-8 text-center text-xs">
+            <p>© 2026 Ikapital Real Estate. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Templates & Logic -->
+    <script>
+        // --- DATA STORE ---
+        const db = {
+            advisors: [
+                { id: 1, name: "Ana Torres", email: "ana@ikapital.mx", phone: "5512345678", active: true, photo: "https://randomuser.me/api/portraits/women/68.jpg", password: "123" },
+                { id: 2, name: "Carlos Méndez", email: "carlos@ikapital.mx", phone: "5587654321", active: true, photo: "https://randomuser.me/api/portraits/men/32.jpg", password: "123" }
+            ],
+            properties: [
+                { id: 101, title: "Torre Zafiro - Penthouse", type: "Departamento", operation: "Preventa", price: 4500000, cp: "11560", location: "Polanco, Miguel Hidalgo, CDMX", description: "Espectacular departamento en preventa en la zona más exclusiva de la ciudad. Excelente oportunidad para inversionistas que buscan alta plusvalía a mediano plazo. El complejo cuenta con acabados de importación, amenidades tipo resort incluyendo alberca infinita, gimnasio de alto rendimiento, spa, y seguridad privada 24/7 con acceso biométrico. Proyecto respaldado por la firma arquitectónica líder en el país.", bedrooms: 2, bathrooms: 2, area: 120, advisorId: 1, videos: ["https://www.youtube.com/watch?v=dQw4w9WgXcQ"], images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1502672260266-1c1de2d9d00c?auto=format&fit=crop&w=800&q=80"], status: "Activo" },
+                { id: 102, title: "Nave Industrial Logística", type: "Industrial", operation: "Venta", price: 15200000, cp: "76220", location: "Parque Industrial Querétaro", description: "Nave industrial AAA lista para ocupación inmediata. Estratégicamente ubicada en el corredor logístico más importante del bajío. Altura libre de 12 metros, piso de concreto de alta resistencia (6 ton/m2), 4 andenes niveladores, amplio patio de maniobras y oficinas corporativas de 150m2 integradas. Ideal para empresas de manufactura ligera o centros de distribución.", bedrooms: 0, bathrooms: 4, area: 3500, advisorId: 1, videos: [], images: ["https://images.unsplash.com/photo-1586528116311-ad8ed7fc51f7?auto=format&fit=crop&w=800&q=80"], status: "Activo" },
+                { id: 103, title: "Villa Esmeralda Playa", type: "Casa", operation: "Renta Temporal / Vacacional", price: 8500, cp: "77500", location: "Zona Hotelera, Cancún", description: "Exclusiva renta vacacional por noche. Villa de ultra-lujo frente al mar Caribe. Disfruta de alberca infinita privada, chef en casa, y servicio de concierge las 24 horas. La propiedad ofrece 5 suites completas, sala de cine, terrazas panorámicas y acceso directo a una playa privada. El escape perfecto para familias exigentes o retiros corporativos.", bedrooms: 5, bathrooms: 5, area: 420, advisorId: 2, videos: [], images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"], status: "Activo" },
+                { id: 104, title: "Residencial Los Arcos", type: "Casa", operation: "Venta", price: 6800000, cp: "97300", location: "Temozón Norte, Mérida", description: "Hermosa residencia familiar con acabados de lujo en la zona de mayor crecimiento y plusvalía de Mérida. Amplio jardín con sistema de riego automatizado, cocina integral equipada con mesetas de cuarzo y electrodomésticos premium. Recámara principal en planta baja con vestidor tipo clóset y baño con doble lavabo. Privada con estricta seguridad, casa club y canchas de pádel.", bedrooms: 4, bathrooms: 3.5, area: 350, advisorId: 2, videos: [], images: ["https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"], status: "Activo" },
+                { id: 105, title: "Plaza Comercial Aura", type: "Proyecto Consolidado", operation: "Vendido", price: 120000000, cp: "45110", location: "Zapopan, Jalisco", description: "Proyecto comercial 100% consolidado y comercializado. Plaza Aura representa uno de nuestros mayores casos de éxito, entregando un ROI del 18% anual a nuestros inversionistas iniciales. Cuenta con más de 40 locales comerciales, tiendas ancla de renombre internacional, amplio estacionamiento subterráneo y un diseño arquitectónico premiado a nivel nacional.", bedrooms: 0, bathrooms: 10, area: 5000, advisorId: 1, videos: [], images: ["https://images.unsplash.com/photo-1519419691348-3b3433c4c20e?auto=format&fit=crop&w=800&q=80"], status: "Activo" },
+                { id: 106, title: "Corporativo Ikapital Sur", type: "Proyecto Consolidado", operation: "Renta", price: 450000, cp: "01900", location: "Pedregal, CDMX", description: "Edificio corporativo de clase mundial, completamente desarrollado, gestionado y consolidado por el equipo de Ikapital. Cuenta con certificación LEED Gold, plantas libres de columnas y tecnología de edificio inteligente. Actualmente alberga corporativos multinacionales con contratos a largo plazo, demostrando nuestra capacidad de ejecución en el sector de oficinas premium.", bedrooms: 0, bathrooms: 15, area: 8500, advisorId: 2, videos: [], images: ["https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"], status: "Activo" }
+            ],
+            currentUser: null
+        };
+
+        // --- FORMATTERS ---
+        const formatMoney = (amount) => {
+            return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(amount);
+        };
+        
+        // Convert Youtube Link to Embed
+        const getYoutubeEmbed = (url) => {
+            if(!url) return null;
+            let videoId = '';
+            if(url.includes('youtube.com/watch?v=')) videoId = url.split('v=')[1].split('&')[0];
+            else if(url.includes('youtu.be/')) videoId = url.split('youtu.be/')[1].split('?')[0];
+            return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+        };
+
+        // --- APP CONTROLLER ---
+        const app = {
+            root: document.getElementById('app-root'),
+            
+            navigate: function(view, param = null) {
+                window.scrollTo(0, 0);
+                switch(view) {
+                    case 'home': this.renderHome(); break;
+                    case 'about': this.renderAbout(); break;
+                    case 'projects': this.renderProjects(); break;
+                    case 'build': this.renderBuild(); break;
+                    case 'catalog': this.renderCatalog(); break;
+                    case 'property': this.renderProperty(param); break;
+                    case 'portal': this.renderPortalLogin(); break;
+                    case 'admin_dashboard': this.renderAdminDashboard(); break;
+                    case 'advisor_dashboard': this.renderAdvisorDashboard(); break;
+                }
+            },
+
+            scrollToContact: function() {
+                if (!document.getElementById('contacto-section')) this.renderHome();
+                setTimeout(() => document.getElementById('contacto-section').scrollIntoView({ behavior: 'smooth' }), 100);
+            },
+
+            // --- PUBLIC VIEWS ---
+
+            renderHome: function() {
+                const featuredProps = db.properties.filter(p => p.status === "Activo" && p.type !== "Proyecto Consolidado").slice(0, 3);
+                let featuredHTML = featuredProps.map(prop => this.generateCardHTML(prop)).join('');
+
+                this.root.innerHTML = `
+                    <div class="fade-in">
+                        <!-- Hero Section -->
+                        <div class="relative bg-black text-white py-24 md:py-48 overflow-hidden flex items-center justify-center px-4">
+                            <!-- REEMPLAZAR IMAGEN AQUÍ: Fondo principal de la página de inicio -->
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-40"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black opacity-90"></div>
+                            
+                            <div class="container mx-auto relative z-10 text-center">
+                                <h2 class="text-yellow-500 font-semibold tracking-widest uppercase text-xs md:text-sm mb-4">Gestión e Inversión Patrimonial</h2>
+                                <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif mb-6 leading-tight drop-shadow-lg">Exclusividad que define <br/><span class="text-white italic font-light">tu futuro.</span></h1>
+                                <p class="text-zinc-300 text-base md:text-xl mb-10 leading-relaxed font-light max-w-3xl mx-auto drop-shadow">
+                                    En Ikapital Real Estate nos especializamos en bienes raíces comerciales, industriales y residenciales premium. Descubre un catálogo de oportunidades inmobiliarias rigurosamente verificadas para maximizar el rendimiento de tu capital con total seguridad jurídica.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Search Bar -->
+                        <div class="container mx-auto px-4 md:px-6 relative z-20 -mt-16 md:-mt-12 mb-16">
+                            <div class="bg-white p-4 md:p-6 rounded shadow-2xl border border-zinc-200 flex flex-col md:flex-row md:items-center gap-3 md:gap-0">
+                                <select class="w-full md:w-auto flex-1 p-3 border border-zinc-200 md:border-0 md:border-r focus:outline-none bg-transparent text-zinc-900 font-semibold cursor-pointer">
+                                    <option value="">Operación</option>
+                                    <option>Venta</option>
+                                    <option>Renta</option>
+                                    <option>Preventa</option>
+                                    <option>Renta Temporal / Vacacional</option>
+                                </select>
+                                <select class="w-full md:w-auto flex-1 p-3 border border-zinc-200 md:border-0 md:border-r focus:outline-none bg-transparent text-zinc-900 font-semibold cursor-pointer mt-2 md:mt-0">
+                                    <option value="">Tipo Inmueble</option>
+                                    <option>Casa</option>
+                                    <option>Departamento</option>
+                                    <option>Desarrollo Vertical</option>
+                                    <option>Lote / Terreno</option>
+                                    <option>Comercial</option>
+                                    <option>Industrial</option>
+                                </select>
+                                <div class="w-full md:w-auto flex-2 flex items-center bg-zinc-50 md:bg-transparent rounded px-4 py-3 border border-zinc-200 md:border-0 mt-2 md:mt-0 flex-grow">
+                                    <i class="fas fa-search text-zinc-400 mr-2"></i>
+                                    <input type="text" placeholder="Ciudad, zona o código postal..." class="w-full bg-transparent focus:outline-none text-zinc-900 font-semibold">
+                                </div>
+                                <button onclick="app.navigate('catalog')" class="w-full md:w-auto bg-gold hover:bg-yellow-600 text-black font-bold px-8 py-4 rounded transition shadow-lg mt-2 md:mt-0 uppercase tracking-wider text-sm">
+                                    Buscar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Asesorias Block -->
+                        <div class="container mx-auto px-6 py-8 mb-12 mt-8">
+                            <div class="bg-black text-white p-8 md:p-12 rounded flex flex-col md:flex-row items-center justify-between border-l-4 border-yellow-500 shadow-xl">
+                                <div class="mb-6 md:mb-0 md:mr-8 text-center md:text-left">
+                                    <h3 class="text-2xl md:text-3xl font-serif mb-4">Damos Asesorías Especializadas en Inversión</h3>
+                                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed">No inviertas a ciegas. Nuestro equipo de consultores y analistas financieros evalúan detalladamente métricas de plusvalía, tasas de capitalización (CAP Rate), proyecciones de mercado y la viabilidad jurídica de cada propiedad para garantizar que tu dinero trabaje de la manera más inteligente posible. Tu éxito es nuestro compromiso.</p>
+                                </div>
+                                <button onclick="app.scrollToContact()" class="border border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-black font-bold px-8 py-4 rounded transition uppercase tracking-wider text-xs whitespace-nowrap">
+                                    Agendar Asesoría VIP
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Featured Properties Section -->
+                        <div class="py-16 bg-zinc-50">
+                            <div class="container mx-auto px-6">
+                                <div class="text-center mb-12">
+                                    <h2 class="text-3xl font-serif text-black mb-4">Propiedades Destacadas</h2>
+                                    <div class="w-16 h-1 bg-yellow-500 mx-auto"></div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                    ${featuredHTML}
+                                </div>
+                                <div class="text-center mt-12">
+                                    <button onclick="app.navigate('catalog')" class="border border-black text-black font-bold px-8 py-3 rounded hover:bg-black hover:text-white transition uppercase text-sm">
+                                        Ver todo el catálogo
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        ${this.generateContactSectionHTML()}
+                    </div>
+                `;
+            },
+
+            renderAbout: function() {
+                this.root.innerHTML = `
+                    <div class="fade-in bg-white">
+                        <div class="bg-black text-white py-24 text-center relative overflow-hidden">
+                            <!-- REEMPLAZAR IMAGEN AQUÍ: Fondo de encabezado de Quiénes Somos -->
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-20"></div>
+                            <div class="absolute inset-0 bg-black opacity-70"></div>
+                            <div class="relative z-10">
+                                <h2 class="text-yellow-500 font-semibold tracking-widest uppercase text-sm mb-4">Nuestra Filosofía Corporativa</h2>
+                                <h1 class="text-4xl md:text-6xl font-serif">Somos Especialistas de Inversión</h1>
+                            </div>
+                        </div>
+                        
+                        <div class="py-20 container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+                            <div>
+                                <h3 class="text-3xl font-serif text-black mb-6">El arte de estructurar tu patrimonio</h3>
+                                <p class="text-zinc-600 leading-relaxed mb-4">
+                                    Ikapital Real Estate nació con una misión clara: profesionalizar la inversión inmobiliaria. No somos simples intermediarios; somos arquitectos financieros que utilizan los bienes raíces como el vehículo más seguro y rentable para el crecimiento patrimonial.
+                                </p>
+                                <p class="text-zinc-600 leading-relaxed mb-6">
+                                    Nuestro equipo multidisciplinario combina años de experiencia en desarrollo urbano, análisis macroeconómico y derecho inmobiliario para blindar cada transacción. Filtrar el mercado es nuestra especialidad: solo el 5% de los desarrollos analizados logran entrar a nuestro portafolio exclusivo.
+                                </p>
+                                <div class="grid grid-cols-2 gap-6 border-t border-zinc-200 pt-6">
+                                    <div>
+                                        <h4 class="text-3xl font-serif text-yellow-500 mb-1">+15</h4>
+                                        <p class="text-xs uppercase text-zinc-500 font-bold tracking-wider">Años de Experiencia</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-3xl font-serif text-yellow-500 mb-1">$2.5B</h4>
+                                        <p class="text-xs uppercase text-zinc-500 font-bold tracking-wider">Capital Gestionado</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <!-- REEMPLAZAR IMAGENES AQUÍ: Fotos ilustrativas en sección Quiénes somos -->
+                                <img src="https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?auto=format&fit=crop&w=600&q=80" class="w-full h-64 object-cover rounded shadow-lg mt-8">
+                                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32b7?auto=format&fit=crop&w=600&q=80" class="w-full h-64 object-cover rounded shadow-lg">
+                            </div>
+                        </div>
+
+                        <!-- Slider Section -->
+                        <div class="py-20 bg-zinc-50 border-t border-zinc-200">
+                            <div class="container mx-auto px-6 mb-12 text-center">
+                                <h3 class="text-3xl font-serif text-black mb-4">Nuestros Pilares Fundamentales</h3>
+                                <p class="text-lg text-zinc-600 max-w-3xl mx-auto">Nuestra metodología de trabajo nos permite asegurar resultados consistentes, minimizando riesgos y maximizando la apreciación de los activos a corto y largo plazo.</p>
+                            </div>
+                            
+                            <!-- Pure CSS Slider -->
+                            <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 px-6 no-scrollbar" style="max-width: 100vw;">
+                                <div class="snap-center shrink-0 w-[85vw] md:w-[60vw] lg:w-[40vw] relative group">
+                                    <!-- REEMPLAZAR IMAGEN AQUÍ: Primera imagen del slider -->
+                                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" class="w-full h-96 object-cover rounded shadow-lg">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent rounded opacity-90"></div>
+                                    <div class="absolute bottom-0 left-0 w-full p-8">
+                                        <h3 class="text-yellow-500 font-bold text-2xl mb-2">Análisis Financiero Riguroso</h3>
+                                        <p class="text-white text-sm leading-relaxed">No trabajamos con corazonadas. Proyectamos retornos de inversión (ROI), tasas internas de retorno (TIR) y estudios de absorción del mercado para garantizar la rentabilidad de cada metro cuadrado ofertado.</p>
+                                    </div>
+                                </div>
+                                <div class="snap-center shrink-0 w-[85vw] md:w-[60vw] lg:w-[40vw] relative group">
+                                    <!-- REEMPLAZAR IMAGEN AQUÍ: Segunda imagen del slider -->
+                                    <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80" class="w-full h-96 object-cover rounded shadow-lg">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent rounded opacity-90"></div>
+                                    <div class="absolute bottom-0 left-0 w-full p-8">
+                                        <h3 class="text-yellow-500 font-bold text-2xl mb-2">Seguridad Jurídica Absoluta</h3>
+                                        <p class="text-white text-sm leading-relaxed">Tu capital está seguro. Realizamos un due diligence estricto en cada propiedad, revisando escrituras, usos de suelo, gravámenes y viabilidad legal antes de cualquier firma de contrato o compromiso.</p>
+                                    </div>
+                                </div>
+                                <div class="snap-center shrink-0 w-[85vw] md:w-[60vw] lg:w-[40vw] relative group">
+                                    <!-- REEMPLAZAR IMAGEN AQUÍ: Tercera imagen del slider -->
+                                    <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=800&q=80" class="w-full h-96 object-cover rounded shadow-lg">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent rounded opacity-90"></div>
+                                    <div class="absolute bottom-0 left-0 w-full p-8">
+                                        <h3 class="text-yellow-500 font-bold text-2xl mb-2">Acompañamiento VIP Integral</h3>
+                                        <p class="text-white text-sm leading-relaxed">Asignamos a un agente patrimonial certificado que te acompañará de principio a fin. Desde el primer recorrido virtual hasta la entrega notarial y la gestión posterior de la propiedad.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-center text-xs text-zinc-400 mt-4 uppercase tracking-widest"><i class="fas fa-arrows-alt-h mr-2"></i>Desliza horizontalmente</p>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderProjects: function() {
+                const projects = db.properties.filter(p => p.type === 'Proyecto Consolidado' || p.type === 'Desarrollo Vertical' || p.operation === 'Preventa');
+                let projectsHTML = projects.length > 0 
+                    ? projects.map(p => this.generateCardHTML(p)).join('') 
+                    : '<p class="text-center col-span-3 py-12 text-zinc-500">Próximamente nuevos proyectos.</p>';
+
+                this.root.innerHTML = `
+                    <div class="fade-in bg-zinc-50 min-h-screen">
+                        <div class="bg-black text-white py-24 text-center">
+                            <h2 class="text-yellow-500 font-semibold tracking-widest uppercase text-sm mb-4">Master Plans & Casos de Éxito</h2>
+                            <h1 class="text-4xl md:text-6xl font-serif">Portafolio de Proyectos</h1>
+                        </div>
+                        
+                        <div class="container mx-auto px-6 py-16">
+                            <div class="bg-white p-8 md:p-12 rounded shadow border border-zinc-200 mb-16 max-w-5xl mx-auto text-center">
+                                <h3 class="text-2xl font-serif text-black mb-4">¿Qué es un Proyecto Inmobiliario Consolidado?</h3>
+                                <p class="text-zinc-600 leading-relaxed">
+                                    Nuestro portafolio de <strong>Proyectos Consolidados</strong> representa la culminación exitosa de nuestra visión estratégica corporativa. Estos desarrollos —ya sean residenciales de gran escala, plazas comerciales operativas o parques industriales— han pasado por todas las etapas críticas: desde la conceptualización y edificación, hasta la comercialización total y operación estable. 
+                                </p>
+                                <p class="text-zinc-600 leading-relaxed mt-4">
+                                    Mostrar estos casos de éxito es nuestra mayor garantía. Demuestra nuestra capacidad real para ejecutar "Master Plans" complejos, asegurar tasas de ocupación óptimas y generar el Retorno de Inversión (ROI) prometido a nuestros inversionistas. Invertir con Ikapital significa confiar en un historial comprobado y tangible.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                                ${projectsHTML}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderBuild: function() {
+                this.root.innerHTML = `
+                    <div class="fade-in bg-zinc-50">
+                        <div class="bg-black text-white py-24 text-center">
+                            <h2 class="text-yellow-500 font-semibold tracking-widest uppercase text-sm mb-4">Desarrollo a la Medida y Ejecución</h2>
+                            <h1 class="text-4xl md:text-6xl font-serif">Construir con Ikapital</h1>
+                        </div>
+                        <div class="container mx-auto px-6 py-20 grid md:grid-cols-2 gap-16 items-start">
+                            <div>
+                                <h3 class="text-3xl font-serif mb-6 text-black">Transformamos tu terreno en el proyecto inmobiliario ideal</h3>
+                                <p class="text-zinc-600 mb-8 leading-relaxed text-lg">Construir un desarrollo exitoso requiere más que solo ladrillos; exige inteligencia de mercado, planeación impecable y ejecución milimétrica. Contamos con un equipo integral "in-house" de arquitectos de vanguardia, ingenieros estructurales, especialistas en costos y gestores legales para llevar tu visión a la realidad, desde el diseño conceptual hasta la entrega llave en mano.</p>
+                                
+                                <div class="space-y-6">
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-black text-yellow-500 flex items-center justify-center font-serif text-xl mr-4">1</div>
+                                        <div>
+                                            <h4 class="font-bold text-black text-lg">Análisis de Viabilidad y Concepto</h4>
+                                            <p class="text-sm text-zinc-500 mt-1">Estudiamos tu terreno para determinar el mejor uso de suelo y el concepto arquitectónico que maximizará su valor de mercado.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-black text-yellow-500 flex items-center justify-center font-serif text-xl mr-4">2</div>
+                                        <div>
+                                            <h4 class="font-bold text-black text-lg">Diseño Arquitectónico y Permisos</h4>
+                                            <p class="text-sm text-zinc-500 mt-1">Nuestros despachos asociados crean proyectos funcionales y estéticos, mientras gestionamos toda la burocracia, licencias y permisos necesarios.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-black text-yellow-500 flex items-center justify-center font-serif text-xl mr-4">3</div>
+                                        <div>
+                                            <h4 class="font-bold text-black text-lg">Ejecución de Obra y Supervisión</h4>
+                                            <p class="text-sm text-zinc-500 mt-1">Construimos con estándares premium, reportes transparentes de costos y estricto apego al cronograma de obra pactado.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-8 md:p-10 rounded shadow-2xl border-t-4 border-yellow-500 sticky top-24">
+                                <h4 class="text-2xl font-serif font-bold mb-2 text-black">Solicitar Cotización de Proyecto</h4>
+                                <p class="text-zinc-500 text-sm mb-6">Completa este formulario y uno de nuestros directores de proyecto se comunicará contigo a la brevedad.</p>
+                                <form onsubmit="event.preventDefault(); alert('Solicitud de construcción enviada. Nuestro equipo técnico te contactará.');">
+                                    <div class="space-y-4">
+                                        <input type="text" required placeholder="Nombre Completo o Empresa" class="w-full border border-zinc-300 p-3 text-sm focus:border-yellow-500 focus:outline-none rounded">
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <input type="tel" required placeholder="Teléfono" class="w-full border border-zinc-300 p-3 text-sm focus:border-yellow-500 focus:outline-none rounded">
+                                            <input type="email" required placeholder="Correo Electrónico" class="w-full border border-zinc-300 p-3 text-sm focus:border-yellow-500 focus:outline-none rounded">
+                                        </div>
+                                        <select class="w-full border border-zinc-300 p-3 text-sm focus:border-yellow-500 focus:outline-none rounded text-zinc-600">
+                                            <option value="" disabled selected>Tipo de Proyecto a Desarrollar</option>
+                                            <option>Residencial / Condominio</option>
+                                            <option>Plaza Comercial / Locales</option>
+                                            <option>Nave Industrial / Bodegas</option>
+                                            <option>Desarrollo Vertical (Torre)</option>
+                                        </select>
+                                        <textarea required placeholder="Cuéntanos sobre tu proyecto: ¿Tienes terreno? ¿Ubicación aproximada? ¿Superficie en m²?..." rows="5" class="w-full border border-zinc-300 p-3 text-sm focus:border-yellow-500 focus:outline-none rounded resize-none"></textarea>
+                                        <button type="submit" class="w-full bg-black hover:bg-zinc-800 text-white font-bold py-4 mt-2 shadow uppercase text-xs tracking-widest rounded">Solicitar Contacto Técnico</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            generateContactSectionHTML: function() {
+                return `
+                    <div id="contacto-section" class="py-16 md:py-24 bg-black text-white relative">
+                        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+                        <div class="container mx-auto px-6 relative z-10">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                                <div class="text-center md:text-left">
+                                    <h2 class="text-yellow-500 font-semibold tracking-widest uppercase text-xs md:text-sm mb-2">Comience su Inversión</h2>
+                                    <h3 class="text-3xl md:text-4xl font-serif mb-6 leading-tight">¿Listo para dar el <br class="hidden md:block">siguiente gran paso?</h3>
+                                    <p class="text-zinc-400 mb-8 leading-relaxed font-light text-sm md:text-base">
+                                        Nuestros asesores patrimoniales están listos para brindarle la información detallada que necesita.
+                                    </p>
+                                    <div class="space-y-6 max-w-xs mx-auto md:mx-0 text-left">
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-12 h-12 bg-zinc-900 rounded-full flex items-center justify-center text-yellow-500 text-lg border border-zinc-800">
+                                                <i class="fas fa-phone-alt"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-xs text-zinc-500 uppercase tracking-wider">Llámenos</p>
+                                                <p class="text-base md:text-lg font-semibold">+52 55 1234 5678</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white text-zinc-900 p-6 md:p-8 rounded shadow-2xl">
+                                    <h4 class="text-xl md:text-2xl font-serif font-bold mb-6 text-black">Envíenos un mensaje</h4>
+                                    <form onsubmit="event.preventDefault(); alert('Mensaje enviado exitosamente.');">
+                                        <div class="space-y-4">
+                                            <input type="text" placeholder="Nombre Completo" required class="w-full border-b border-zinc-300 py-2 focus:border-yellow-500 focus:outline-none bg-transparent">
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                <input type="email" placeholder="Email" required class="w-full border-b border-zinc-300 py-2 focus:border-yellow-500 focus:outline-none bg-transparent">
+                                                <input type="tel" placeholder="Teléfono" required class="w-full border-b border-zinc-300 py-2 focus:border-yellow-500 focus:outline-none bg-transparent">
+                                            </div>
+                                            <textarea placeholder="Mensaje Adicional" rows="3" required class="w-full border-b border-zinc-300 py-2 focus:border-yellow-500 focus:outline-none bg-transparent resize-none"></textarea>
+                                            <button type="submit" class="w-full bg-black hover:bg-zinc-800 text-white font-bold py-3 md:py-4 mt-4 shadow uppercase tracking-wider text-sm">Solicitar Asesoría</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            generateCardHTML: function(prop) {
+                return `
+                    <div class="bg-white border border-zinc-200 hover:border-yellow-500 transition-colors shadow-sm hover:shadow-lg group flex flex-col cursor-pointer rounded overflow-hidden" onclick="app.navigate('property', ${prop.id})">
+                        <div class="h-56 bg-zinc-100 flex items-center justify-center relative overflow-hidden border-b border-zinc-100">
+                            <img src="${prop.images[0]}" alt="${prop.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-4 left-4 bg-yellow-500 text-black text-[10px] font-bold px-3 py-1 uppercase tracking-wider z-20 shadow">
+                                ${prop.operation}
+                            </div>
+                            <div class="absolute top-4 right-4 bg-black text-white text-[10px] font-bold px-3 py-1 uppercase tracking-wider z-20 shadow">
+                                ${prop.type}
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="font-serif text-xl font-bold text-black mb-1 line-clamp-1">${prop.title}</h3>
+                            <p class="text-xs text-zinc-500 mb-4 uppercase tracking-wide"><i class="fas fa-map-marker-alt text-yellow-500 mr-1"></i> ${prop.location}</p>
+                            
+                            <div class="flex items-center gap-4 text-xs text-zinc-600 mb-4 border-t border-zinc-100 pt-4 font-semibold">
+                                ${prop.bedrooms > 0 ? `<span><i class="fas fa-bed text-zinc-400 mr-1"></i> ${prop.bedrooms}</span>` : ''}
+                                ${prop.bathrooms > 0 ? `<span><i class="fas fa-bath text-zinc-400 mr-1"></i> ${prop.bathrooms}</span>` : ''}
+                                ${prop.area > 0 ? `<span><i class="fas fa-ruler-combined text-zinc-400 mr-1"></i> ${prop.area} m²</span>` : ''}
+                            </div>
+
+                            <div class="mt-auto border-t border-zinc-100 pt-4 flex justify-between items-center">
+                                <div>
+                                    <p class="font-bold text-black text-xl">${formatMoney(prop.price)}</p>
+                                </div>
+                                <button class="bg-black hover:bg-yellow-500 text-white hover:text-black w-8 h-8 rounded flex items-center justify-center transition-colors shadow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderCatalog: function() {
+                const activeProperties = db.properties.filter(p => p.status === "Activo");
+                
+                // Extraer valores unicos para filtros (Mock dinamico)
+                const zones = [...new Set(activeProperties.map(p => p.location.split(',').pop().trim()))];
+
+                let cardsHTML = activeProperties.map(prop => this.generateCardHTML(prop)).join('');
+
+                this.root.innerHTML = `
+                    <div class="bg-zinc-50 py-12 flex-grow fade-in">
+                        <div class="container mx-auto px-6">
+                            
+                            <!-- Header & Filter Bar -->
+                            <div class="bg-white p-6 rounded border border-zinc-200 shadow-sm mb-8">
+                                <h2 class="text-2xl font-serif text-black mb-6 border-b border-zinc-100 pb-4">Búsqueda Avanzada</h2>
+                                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                                    <div>
+                                        <label class="block text-xs text-zinc-500 uppercase font-bold mb-1">Precio</label>
+                                        <select class="w-full border border-zinc-300 rounded p-2 focus:outline-none focus:border-yellow-500 text-zinc-700">
+                                            <option>Cualquier Precio</option>
+                                            <option>Menos de $5 MDP</option>
+                                            <option>$5 MDP - $15 MDP</option>
+                                            <option>Más de $15 MDP</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-zinc-500 uppercase font-bold mb-1">Zona / Ubicación</label>
+                                        <select class="w-full border border-zinc-300 rounded p-2 focus:outline-none focus:border-yellow-500 text-zinc-700">
+                                            <option>Todas las Zonas</option>
+                                            ${zones.map(z => `<option>${z}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-zinc-500 uppercase font-bold mb-1">Tipo de Propiedad</label>
+                                        <select class="w-full border border-zinc-300 rounded p-2 focus:outline-none focus:border-yellow-500 text-zinc-700">
+                                            <option>Todos</option>
+                                            <option>Casa</option>
+                                            <option>Departamento</option>
+                                            <option>Lote / Terreno</option>
+                                            <option>Comercial</option>
+                                            <option>Industrial</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex items-end">
+                                        <button onclick="alert('Filtros aplicados (Simulación)')" class="w-full bg-black text-white font-bold py-2 rounded shadow hover:bg-zinc-800 transition">Aplicar Filtros</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                ${cardsHTML}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // --- PROPERTY DETAIL VIEW ---
+            renderProperty: function(id) {
+                const prop = db.properties.find(p => p.id === id);
+                if (!prop) return this.navigate('catalog');
+                
+                const advisor = db.advisors.find(a => a.id === prop.advisorId);
+                const wpMessage = encodeURIComponent(`Hola ${advisor.name}, me interesa obtener más información sobre la propiedad: ${prop.title} (${formatMoney(prop.price)}).`);
+                const wpUrl = `https://wa.me/52${advisor.phone.replace(/\D/g,'')}?text=${wpMessage}`;
+                
+                // Compartir Link WhatsApp General
+                const shareMsg = encodeURIComponent(`Mira esta propiedad increíble en Ikapital: ${prop.title} - ${formatMoney(prop.price)}`);
+                const shareUrl = `https://wa.me/?text=${shareMsg}`;
+
+                // Mapa Simulado por Query
+                const mapQuery = encodeURIComponent(prop.location);
+
+                let imagesHTML = prop.images.map((img, idx) => `
+                    <img src="${img}" class="w-full h-20 md:h-24 object-cover cursor-pointer rounded border-2 ${idx === 0 ? 'border-yellow-500' : 'border-transparent hover:border-zinc-300'}" onclick="document.getElementById('mainImage').src='${img}'">
+                `).join('');
+
+                // Embed Videos si existen en el array
+                if (prop.videos && prop.videos.length > 0) {
+                    prop.videos.forEach((v) => {
+                        const embedVideo = getYoutubeEmbed(v);
+                        if (embedVideo) {
+                            imagesHTML += `
+                                <div class="relative w-full h-20 md:h-24 cursor-pointer rounded border-2 border-transparent hover:border-zinc-300 overflow-hidden bg-black flex items-center justify-center" onclick="document.getElementById('mainMedia').innerHTML='<iframe src=\\'${embedVideo}?autoplay=1\\' class=\\'w-full h-64 md:h-[500px] rounded\\' frameborder=\\'0\\' allowfullscreen></iframe>'">
+                                    <img src="${prop.images[0]}" class="absolute inset-0 w-full h-full object-cover opacity-50">
+                                    <i class="fab fa-youtube text-red-600 text-3xl relative z-10"></i>
+                                </div>
+                            `;
+                        }
+                    });
+                }
+
+                this.root.innerHTML = `
+                    <div class="bg-zinc-50 py-8 flex-grow fade-in print-grid">
+                        <div class="container mx-auto px-4 md:px-6">
+                            
+                            <!-- Header Ficha -->
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b border-zinc-200 pb-4">
+                                <div>
+                                    <div class="mb-2 text-xs font-bold text-zinc-500 uppercase tracking-widest print-hide">
+                                        <button onclick="app.navigate('catalog')" class="hover:text-yellow-600">Catálogo</button> > ${prop.title}
+                                    </div>
+                                    <h1 class="text-3xl md:text-4xl font-serif font-bold text-black">${prop.title}</h1>
+                                    <p class="text-zinc-500 mt-1"><i class="fas fa-map-marker-alt text-yellow-500 mr-1"></i> C.P. ${prop.cp} • ${prop.location}</p>
+                                </div>
+                                <div class="mt-4 md:mt-0 flex flex-wrap gap-2 print-hide">
+                                    <a href="${shareUrl}" target="_blank" class="bg-[#25D366] text-white px-4 py-2 rounded text-sm font-bold shadow hover:bg-[#1ebe57] flex items-center gap-2">
+                                        <i class="fab fa-whatsapp"></i> Compartir
+                                    </a>
+                                    <button onclick="window.print()" class="bg-black text-white px-4 py-2 rounded text-sm font-bold shadow hover:bg-zinc-800 flex items-center gap-2">
+                                        <i class="fas fa-file-pdf text-red-500"></i> Descargar Ficha PDF
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                                <!-- Left Column: Gallery & Info -->
+                                <div class="lg:col-span-2 space-y-6">
+                                    <!-- Gallery -->
+                                    <div class="bg-white rounded shadow-sm border border-zinc-200 overflow-hidden p-2 print-hide">
+                                        <div id="mainMedia" class="mb-2">
+                                            <img id="mainImage" src="${prop.images[0]}" class="w-full h-64 md:h-[500px] object-cover rounded">
+                                        </div>
+                                        <div class="grid grid-cols-4 md:grid-cols-5 gap-2 overflow-x-auto no-scrollbar pb-1">
+                                            ${imagesHTML}
+                                        </div>
+                                    </div>
+                                    <!-- Print Only Image -->
+                                    <img src="${prop.images[0]}" class="hidden print:block w-full h-64 object-cover mb-4 border border-zinc-300">
+
+                                    <!-- Property Details -->
+                                    <div class="bg-white rounded shadow-sm border border-zinc-200 p-6 md:p-8 relative">
+                                        <div class="absolute top-0 right-0 bg-yellow-500 text-black font-bold uppercase tracking-widest text-[10px] px-4 py-2 rounded-bl">
+                                            ${prop.operation} • ${prop.type}
+                                        </div>
+                                        
+                                        <div class="mb-6 mt-4">
+                                            <p class="text-[10px] text-zinc-400 uppercase font-bold tracking-wider mb-1">${prop.operation === 'Venta' || prop.operation === 'Preventa' ? 'Precio de Inversión' : 'Mensualidad'}</p>
+                                            <p class="text-3xl md:text-4xl font-bold text-black">${formatMoney(prop.price)} <span class="text-sm font-normal text-zinc-500">MXN</span></p>
+                                        </div>
+
+                                        <div class="flex flex-wrap gap-6 py-6 border-y border-zinc-100 mb-6 bg-zinc-50 px-4 rounded">
+                                            ${prop.bedrooms > 0 ? `<div class="text-center"><p class="text-2xl font-bold text-black">${prop.bedrooms}</p><p class="text-[10px] uppercase text-zinc-500 font-bold">Cuartos</p></div>` : ''}
+                                            ${prop.bathrooms > 0 ? `<div class="text-center"><p class="text-2xl font-bold text-black">${prop.bathrooms}</p><p class="text-[10px] uppercase text-zinc-500 font-bold">Baños</p></div>` : ''}
+                                            ${prop.area > 0 ? `<div class="text-center"><p class="text-2xl font-bold text-black">${prop.area}</p><p class="text-[10px] uppercase text-zinc-500 font-bold">m² Área</p></div>` : ''}
+                                        </div>
+
+                                        <h3 class="text-xl font-serif font-bold text-black mb-4">Descripción de la Propiedad</h3>
+                                        <p class="text-zinc-600 leading-relaxed whitespace-pre-line mb-8">${prop.description}</p>
+                                        
+                                        <!-- Mapa -->
+                                        <h3 class="text-xl font-serif font-bold text-black mb-4">Ubicación Geográfica</h3>
+                                        <div class="w-full h-64 bg-zinc-200 rounded border border-zinc-300 overflow-hidden print-break">
+                                            <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?q=${mapQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column: Advisor & Contact (Sticky on Desktop) -->
+                                <div class="lg:col-span-1 print-hide">
+                                    <div class="sticky top-24 space-y-6">
+                                        <!-- Advisor Card -->
+                                        <div class="bg-black text-white rounded shadow-lg border-t-4 border-yellow-500 p-6 text-center">
+                                            <img src="${advisor.photo}" alt="${advisor.name}" class="w-24 h-24 rounded-full object-cover shadow-md mb-4 border-2 border-zinc-700 mx-auto">
+                                            <h3 class="text-xl font-bold">${advisor.name}</h3>
+                                            <p class="text-xs text-yellow-500 uppercase tracking-widest mb-6">Agente Certificado</p>
+                                            
+                                            <div class="space-y-3">
+                                                <a href="${wpUrl}" target="_blank" class="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe57] text-white font-bold py-3 rounded transition shadow text-sm">
+                                                    <i class="fab fa-whatsapp text-xl"></i> Mensaje Directo
+                                                </a>
+                                                <a href="tel:${advisor.phone.replace(/\D/g,'')}" class="w-full flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-3 rounded transition text-sm">
+                                                    <i class="fas fa-phone-alt"></i> ${advisor.phone}
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <!-- Formulario -->
+                                        <div class="bg-white rounded shadow-sm border border-zinc-200 p-6">
+                                            <h4 class="font-serif font-bold text-lg text-black mb-4">Solicitar Información</h4>
+                                            <form onsubmit="event.preventDefault(); alert('Mensaje enviado a ${advisor.email}');">
+                                                <div class="space-y-3">
+                                                    <input type="text" required placeholder="Nombre" class="w-full border border-zinc-300 p-3 text-sm focus:border-yellow-500 focus:outline-none rounded">
+                                                    <input type="email" required placeholder="Correo" class="w-full border border-zinc-300 p-3 text-sm focus:border-yellow-500 focus:outline-none rounded">
+                                                    <input type="tel" required placeholder="Teléfono" class="w-full border border-zinc-300 p-3 text-sm focus:border-yellow-500 focus:outline-none rounded">
+                                                    <textarea required placeholder="Me interesa ${prop.title}..." rows="3" class="w-full border border-zinc-300 p-3 text-sm focus:border-yellow-500 focus:outline-none rounded resize-none"></textarea>
+                                                    <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 rounded shadow mt-2 uppercase text-xs tracking-wider">Enviar Mensaje</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Footer ficha impresa -->
+                                <div class="hidden print:block w-full text-center mt-8 pt-4 border-t border-zinc-300 text-sm">
+                                    <p>Asesor asignado: <strong>${advisor.name}</strong> • ${advisor.phone} • ${advisor.email}</p>
+                                    <p class="mt-2 text-xs text-zinc-500">IKAPITAL REAL ESTATE - www.ikapital.mx</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // --- PORTAL LOGIN (MOCK) ---
+            renderPortalLogin: function() {
+                this.root.innerHTML = `
+                    <div class="flex-grow flex items-center justify-center bg-black py-12 fade-in relative overflow-hidden px-4">
+                        <div class="glass-card bg-zinc-900 p-8 md:p-10 max-w-md w-full relative z-10 shadow-2xl rounded border border-zinc-800">
+                            <div class="text-center mb-8">
+                                <div class="w-12 h-12 border-2 border-yellow-500 flex items-center justify-center mx-auto mb-4 bg-black">
+                                    <span class="font-serif italic font-bold text-2xl text-yellow-500">K</span>
+                                </div>
+                                <h2 class="text-2xl font-serif text-white">Portal Interno</h2>
+                                <p class="text-zinc-400 text-sm mt-1">Acceso seguro para personal Ikapital</p>
+                            </div>
+
+                            <form onsubmit="app.submitLogin(event)" class="space-y-4 mb-6 pb-6 border-b border-zinc-700">
+                                <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-2 text-center">Inicio de Sesión</h3>
+                                <input type="text" id="loginUser" placeholder="Correo electrónico o 'admin'" required class="w-full bg-zinc-800 border border-zinc-700 text-white p-3 rounded focus:outline-none focus:border-yellow-500 text-sm">
+                                <input type="password" id="loginPass" placeholder="Contraseña (ej. 123 o 1234)" required class="w-full bg-zinc-800 border border-zinc-700 text-white p-3 rounded focus:outline-none focus:border-yellow-500 text-sm">
+                                <p id="loginError" class="text-red-500 text-xs hidden text-center">Usuario o contraseña incorrectos.</p>
+                                <button type="submit" class="w-full bg-yellow-500 text-black font-bold py-3 hover:bg-yellow-600 transition shadow rounded uppercase text-sm mt-2">
+                                    Entrar al Panel
+                                </button>
+                            </form>
+
+                            <div class="text-center mt-2">
+                                <p class="text-zinc-500 text-xs mb-4">Credenciales de prueba:<br>Admin: admin / 1234<br>Asesor: ana@ikapital.mx / 123</p>
+                                <button onclick="app.navigate('home')" class="text-zinc-400 text-xs hover:text-white transition underline">
+                                    Volver al sitio público
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            submitLogin: function(e) {
+                e.preventDefault();
+                const u = document.getElementById('loginUser').value;
+                const p = document.getElementById('loginPass').value;
+                
+                // 1. Verificar si es el Super Admin (Credenciales maestras)
+                if (u === 'admin' && p === '1234') {
+                    db.currentUser = { role: 'admin', name: 'Super Admin' };
+                    this.navigate('admin_dashboard');
+                    return;
+                }
+                
+                // 2. Verificar si es un Asesor registrado
+                const advisor = db.advisors.find(a => a.email === u && a.password === p && a.active);
+                if (advisor) {
+                    db.currentUser = { role: 'advisor', ...advisor };
+                    this.navigate('advisor_dashboard');
+                    return;
+                }
+
+                // Si no coincide ninguno, mostrar error
+                document.getElementById('loginError').classList.remove('hidden');
+            },
+
+            // --- ADMIN PORTAL ---
+            renderAdminDashboard: function() {
+                if(!db.currentUser || db.currentUser.role !== 'admin') return this.navigate('portal');
+
+                const advisorsHTML = db.advisors.map(adv => `
+                    <tr class="border-b border-zinc-200 hover:bg-zinc-50">
+                        <td class="py-4 px-4 flex items-center gap-3">
+                            <img src="${adv.photo}" class="w-10 h-10 rounded-full object-cover border border-zinc-200 hidden sm:block">
+                            <span class="font-bold text-black">${adv.name}</span>
+                        </td>
+                        <td class="py-4 px-4 text-zinc-600 text-sm hidden md:table-cell">${adv.email}</td>
+                        <td class="py-4 px-4 text-zinc-600 text-sm">${adv.phone}</td>
+                        <td class="py-4 px-4 text-right">
+                            <button onclick="app.deleteAdvisor(${adv.id})" class="text-red-500 hover:text-red-700 font-bold text-xs uppercase px-2 py-1 border border-red-200 rounded bg-red-50">Eliminar</button>
+                        </td>
+                    </tr>
+                `).join('');
+
+                this.root.innerHTML = `
+                    <div class="flex-grow bg-zinc-50 fade-in flex flex-col md:flex-row">
+                        <aside class="w-full md:w-64 bg-black text-white flex flex-col md:min-h-screen">
+                            <div class="p-6 border-b border-zinc-800 flex justify-between items-center md:block">
+                                <div>
+                                    <h2 class="font-serif text-xl text-yellow-500">Super Admin</h2>
+                                </div>
+                                <button onclick="app.navigate('home'); db.currentUser=null;" class="md:hidden text-zinc-400 hover:text-white"><i class="fas fa-sign-out-alt"></i></button>
+                            </div>
+                            <nav class="py-2 md:py-4 flex flex-row md:flex-col overflow-x-auto">
+                                <a href="#" class="px-6 py-3 bg-zinc-900 border-l-4 border-yellow-500 text-white flex-shrink-0 text-sm font-bold"><i class="fas fa-users w-6"></i> Directorio</a>
+                                <a href="#" onclick="app.navigate('home'); db.currentUser=null;" class="hidden md:block px-6 py-3 text-zinc-400 hover:text-white text-sm"><i class="fas fa-sign-out-alt w-6"></i> Salir</a>
+                            </nav>
+                        </aside>
+
+                        <div class="flex-1 p-4 md:p-8 w-full overflow-hidden">
+                            <div class="flex justify-between items-center mb-6 border-b border-zinc-200 pb-4">
+                                <h2 class="text-2xl font-serif text-black">Gestión de Asesores</h2>
+                                <button onclick="app.showAddAdvisorModal()" class="bg-black hover:bg-zinc-800 text-white font-bold px-4 py-2 rounded shadow text-sm">
+                                    <i class="fas fa-plus mr-2"></i> Alta Agente
+                                </button>
+                            </div>
+
+                            <div class="bg-white border border-zinc-200 shadow-sm rounded overflow-x-auto">
+                                <table class="w-full text-left border-collapse min-w-[500px]">
+                                    <thead class="bg-zinc-100 text-xs uppercase text-zinc-500 font-bold border-b border-zinc-200">
+                                        <tr>
+                                            <th class="py-3 px-4">Asesor</th>
+                                            <th class="py-3 px-4 hidden md:table-cell">Correo</th>
+                                            <th class="py-3 px-4">WhatsApp</th>
+                                            <th class="py-3 px-4 text-right">Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${advisorsHTML}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Modal Create Advisor -->
+                    <div id="advisorModal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden flex items-center justify-center p-4">
+                        <div class="bg-white w-full max-w-md p-6 rounded shadow-2xl relative">
+                            <button onclick="document.getElementById('advisorModal').classList.add('hidden')" class="absolute top-4 right-4 text-zinc-400 hover:text-black"><i class="fas fa-times text-xl"></i></button>
+                            <h3 class="font-serif text-xl text-black mb-6">Alta de Nuevo Asesor</h3>
+                            <form id="advisorForm" onsubmit="app.submitAdvisor(event)">
+                                <div class="space-y-4">
+                                    <div class="border border-dashed border-zinc-300 p-4 text-center rounded bg-zinc-50">
+                                        <i class="fas fa-user-circle text-3xl text-zinc-400 mb-2"></i>
+                                        <p class="text-xs text-zinc-500 mb-2">Subir Foto del Agente</p>
+                                        <input type="file" id="advFile" accept="image/*" class="text-xs w-full ml-10">
+                                    </div>
+                                    <div>
+                                        <input type="text" id="advName" required placeholder="Nombre Completo" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 focus:outline-none rounded">
+                                    </div>
+                                    <div>
+                                        <input type="email" id="advEmail" required placeholder="Correo Institucional" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 focus:outline-none rounded">
+                                    </div>
+                                    <div>
+                                        <input type="tel" id="advPhone" required placeholder="Teléfono a 10 dígitos" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 focus:outline-none rounded">
+                                    </div>
+                                    <div>
+                                        <input type="password" id="advPass" required placeholder="Asignar Contraseña" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 focus:outline-none rounded">
+                                    </div>
+                                    <button type="submit" class="w-full bg-black text-white font-bold py-3 rounded shadow mt-2 uppercase text-xs tracking-wider">Guardar Perfil</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            },
+
+            showAddAdvisorModal: function() {
+                document.getElementById('advisorModal').classList.remove('hidden');
+            },
+
+            submitAdvisor: function(e) {
+                e.preventDefault();
+                const fileInput = document.getElementById('advFile');
+                let photoUrl = "https://randomuser.me/api/portraits/lego/1.jpg";
+
+                const finishSubmit = (finalPhoto) => {
+                    const newAdv = {
+                        id: Date.now(),
+                        name: document.getElementById('advName').value,
+                        email: document.getElementById('advEmail').value,
+                        phone: document.getElementById('advPhone').value,
+                        password: document.getElementById('advPass').value,
+                        active: true,
+                        photo: finalPhoto
+                    };
+                    db.advisors.push(newAdv);
+                    document.getElementById('advisorModal').classList.add('hidden');
+                    this.renderAdminDashboard(); 
+                };
+
+                if (fileInput.files && fileInput.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = (evt) => finishSubmit(evt.target.result);
+                    reader.readAsDataURL(fileInput.files[0]);
+                } else {
+                    finishSubmit(photoUrl);
+                }
+            },
+
+            deleteAdvisor: function(id) {
+                if(confirm('¿Estás seguro de eliminar a este asesor permanentemente?')) {
+                    db.advisors = db.advisors.filter(a => a.id !== id);
+                    this.renderAdminDashboard();
+                }
+            },
+
+            // --- ADVISOR PORTAL (SUBIR/BAJAR PROPIEDADES) ---
+            renderAdvisorDashboard: function() {
+                if(!db.currentUser || db.currentUser.role !== 'advisor') return this.navigate('portal');
+
+                const myProps = db.properties.filter(p => p.advisorId === db.currentUser.id);
+                const propsHTML = myProps.map(prop => `
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 border-b border-zinc-100 hover:bg-zinc-50 transition gap-4 ${prop.status === 'Oculto' ? 'opacity-50' : ''}">
+                        <div class="flex items-center gap-4 w-full sm:w-auto cursor-pointer" onclick="app.navigate('property', ${prop.id})">
+                            <img src="${prop.images[0]}" class="w-16 h-16 object-cover rounded border border-zinc-200 flex-shrink-0">
+                            <div class="flex-1">
+                                <h4 class="font-bold text-black line-clamp-1">${prop.title}</h4>
+                                <p class="text-xs text-zinc-500">${prop.operation} • ${formatMoney(prop.price)}</p>
+                                <span class="text-[10px] font-bold uppercase tracking-wider ${prop.status === 'Activo' ? 'text-green-600' : 'text-red-500'}">${prop.status}</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 w-full sm:w-auto justify-end">
+                            ${prop.status === 'Activo' 
+                                ? `<button onclick="app.togglePropertyStatus(${prop.id})" class="text-xs px-3 py-2 border border-red-200 text-red-600 font-bold rounded">Ocultar</button>`
+                                : `<button onclick="app.togglePropertyStatus(${prop.id})" class="text-xs px-3 py-2 border border-green-200 text-green-600 font-bold rounded">Publicar</button>`
+                            }
+                        </div>
+                    </div>
+                `).join('');
+
+                this.root.innerHTML = `
+                    <div class="flex-grow bg-zinc-50 fade-in flex flex-col md:flex-row">
+                        <aside class="w-full md:w-64 bg-black text-white flex flex-col md:min-h-screen">
+                            <div class="p-6 border-b border-zinc-800 flex justify-between items-center md:block">
+                                <div class="flex items-center gap-3">
+                                    <img src="${db.currentUser.photo}" class="w-10 h-10 rounded-full object-cover border border-zinc-600">
+                                    <div>
+                                        <h2 class="font-serif text-sm text-yellow-500">${db.currentUser.name}</h2>
+                                    </div>
+                                </div>
+                                <button onclick="app.navigate('home'); db.currentUser=null;" class="md:hidden text-zinc-400 hover:text-white"><i class="fas fa-sign-out-alt"></i></button>
+                            </div>
+                            <nav class="py-2 md:py-4 flex flex-row md:flex-col overflow-x-auto">
+                                <a href="#" class="px-6 py-3 bg-zinc-900 border-l-4 border-b-4 md:border-b-0 border-yellow-500 text-white text-sm font-bold flex-shrink-0"><i class="fas fa-building w-6"></i> Inventario</a>
+                                <a href="#" onclick="app.navigate('home'); db.currentUser=null;" class="hidden md:block px-6 py-3 text-zinc-400 hover:text-white text-sm"><i class="fas fa-sign-out-alt w-6"></i> Salir</a>
+                            </nav>
+                        </aside>
+
+                        <div class="flex-1 p-4 md:p-8 w-full overflow-hidden">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b border-zinc-200 pb-4 gap-4">
+                                <h2 class="text-2xl font-serif text-black">Mi Inventario</h2>
+                                <button onclick="app.showAddPropertyModal()" class="bg-black text-white font-bold px-4 py-2 rounded shadow text-sm">
+                                    <i class="fas fa-upload mr-2"></i> Subir Propiedad
+                                </button>
+                            </div>
+
+                            <div class="bg-white border border-zinc-200 shadow-sm rounded overflow-hidden">
+                                <div class="flex flex-col">
+                                    ${myProps.length > 0 ? propsHTML : '<p class="p-8 text-center text-zinc-400">Sin propiedades.</p>'}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Upload Property -->
+                    <div id="propertyModal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden flex items-center justify-center p-4">
+                        <div class="bg-white w-full max-w-2xl p-6 md:p-8 rounded shadow-2xl relative max-h-[90vh] overflow-y-auto no-scrollbar">
+                            <button onclick="document.getElementById('propertyModal').classList.add('hidden')" class="absolute top-4 right-4 text-zinc-400 hover:text-black"><i class="fas fa-times text-xl"></i></button>
+                            <h3 class="font-serif text-2xl text-black mb-6 border-b border-zinc-200 pb-2">Subir Ficha de Inmueble</h3>
+                            <form id="propertyForm" onsubmit="app.submitProperty(event)">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    
+                                    <div class="md:col-span-2 border border-dashed border-zinc-300 bg-zinc-50 p-4 text-center rounded mb-2">
+                                        <p class="text-xs font-bold text-zinc-500 mb-2">Fotos de la Propiedad (Puedes seleccionar hasta 10)</p>
+                                        <input type="file" id="propFile" accept="image/*" multiple max="10" class="text-xs mx-auto block ml-10">
+                                    </div>
+                                    
+                                    <div class="md:col-span-2 space-y-2 border border-zinc-200 p-4 bg-zinc-50 rounded">
+                                        <label class="block text-xs font-bold text-zinc-500 uppercase">Enlaces de Video YouTube (Máximo 3)</label>
+                                        <input type="url" id="propVideo1" placeholder="Link YouTube 1 (Opcional)" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 rounded">
+                                        <input type="url" id="propVideo2" placeholder="Link YouTube 2 (Opcional)" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 rounded">
+                                        <input type="url" id="propVideo3" placeholder="Link YouTube 3 (Opcional)" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 rounded">
+                                    </div>
+
+                                    <div class="md:col-span-2">
+                                        <input type="text" id="propTitle" required placeholder="Título de la Propiedad" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 rounded font-bold">
+                                    </div>
+                                    
+                                    <div>
+                                        <select id="propOp" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 rounded text-zinc-700">
+                                            <option value="" disabled selected>Tipo de Operación</option>
+                                            <option>Venta</option>
+                                            <option>Renta</option>
+                                            <option>Preventa</option>
+                                            <option>Renta Temporal / Vacacional</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <select id="propType" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 rounded text-zinc-700">
+                                            <option value="" disabled selected>Tipo de Inmueble</option>
+                                            <option>Casa</option>
+                                            <option>Departamento</option>
+                                            <option>Desarrollo Vertical</option>
+                                            <option>Lote / Terreno</option>
+                                            <option>Comercial</option>
+                                            <option>Industrial</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div>
+                                        <input type="text" id="propLoc" required placeholder="Ubicación Geográfica" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 rounded">
+                                    </div>
+                                    <div>
+                                        <input type="text" id="propCp" required placeholder="Código Postal (C.P.)" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 rounded">
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <input type="number" id="propPrice" required min="0" placeholder="Precio en MXN" class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 rounded font-bold">
+                                    </div>
+
+                                    <div class="md:col-span-2">
+                                        <textarea id="propDesc" required rows="3" placeholder="Descripción de ventajas, acabados..." class="w-full border border-zinc-300 p-2 text-sm focus:border-yellow-500 rounded resize-none"></textarea>
+                                    </div>
+
+                                    <div class="grid grid-cols-3 gap-2 md:col-span-2 bg-zinc-50 p-2 rounded border border-zinc-200">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-zinc-500 uppercase">Habitaciones</label>
+                                            <input type="number" id="propBeds" min="0" value="0" class="w-full border border-zinc-300 p-1 text-sm rounded">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-zinc-500 uppercase">Baños</label>
+                                            <input type="number" id="propBaths" min="0" step="0.5" value="0" class="w-full border border-zinc-300 p-1 text-sm rounded">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-zinc-500 uppercase">Área (m²)</label>
+                                            <input type="number" id="propArea" min="0" value="0" class="w-full border border-zinc-300 p-1 text-sm rounded">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-6 flex justify-end">
+                                    <button type="button" onclick="document.getElementById('propertyModal').classList.add('hidden')" class="mr-4 text-zinc-500 hover:text-black font-bold text-sm">Cancelar</button>
+                                    <button type="submit" class="bg-yellow-500 text-black font-bold px-6 py-2 rounded shadow uppercase text-xs tracking-wider">Publicar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            },
+
+            showAddPropertyModal: function() {
+                document.getElementById('propertyModal').classList.remove('hidden');
+            },
+
+            submitProperty: function(e) {
+                e.preventDefault();
+                
+                // Recopilar hasta 3 videos
+                const videos = [
+                    document.getElementById('propVideo1').value,
+                    document.getElementById('propVideo2').value,
+                    document.getElementById('propVideo3').value
+                ].filter(v => v.trim() !== "");
+
+                const buildAndSave = (imageUrls) => {
+                    // Si no seleccionó fotos, ponemos una por defecto
+                    if(imageUrls.length === 0) {
+                        imageUrls.push("https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80");
+                    }
+
+                    const newProp = {
+                        id: Date.now(),
+                        title: document.getElementById('propTitle').value,
+                        description: document.getElementById('propDesc').value,
+                        operation: document.getElementById('propOp').value,
+                        type: document.getElementById('propType').value,
+                        price: parseFloat(document.getElementById('propPrice').value),
+                        location: document.getElementById('propLoc').value,
+                        cp: document.getElementById('propCp').value,
+                        bedrooms: parseInt(document.getElementById('propBeds').value),
+                        bathrooms: parseFloat(document.getElementById('propBaths').value),
+                        area: parseInt(document.getElementById('propArea').value),
+                        advisorId: db.currentUser.id,
+                        videos: videos,
+                        images: imageUrls, 
+                        status: "Activo"
+                    };
+                    db.properties.unshift(newProp);
+                    document.getElementById('propertyModal').classList.add('hidden');
+                    this.renderAdvisorDashboard();
+                };
+
+                const fileInput = document.getElementById('propFile');
+                // Limitar a máximo 10 archivos
+                const files = Array.from(fileInput.files || []).slice(0, 10);
+
+                if (files.length > 0) {
+                    const readPromises = files.map(file => {
+                        return new Promise((resolve) => {
+                            const reader = new FileReader();
+                            reader.onload = (evt) => resolve(evt.target.result);
+                            reader.readAsDataURL(file);
+                        });
+                    });
+                    
+                    // Esperar a leer todas las imágenes antes de guardar
+                    Promise.all(readPromises).then(results => {
+                        buildAndSave(results);
+                    });
+                } else {
+                    buildAndSave([]);
+                }
+            },
+
+            togglePropertyStatus: function(id) {
+                const prop = db.properties.find(p => p.id === id);
+                if(prop) {
+                    prop.status = prop.status === 'Activo' ? 'Oculto' : 'Activo';
+                    this.renderAdvisorDashboard();
+                }
+            }
+        };
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            app.navigate('home');
+        });
+
+    </script>
+</body>
+</html>
